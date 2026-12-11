@@ -1,5 +1,11 @@
 # MBS Changelog
 
+## v1.10.30
+* Add BC R135Beta1 support
+* Add userscript support for the BC public beta URLs
+* Update and simply the wheel of fortune item property validation logic
+* Bump build dependencies
+
 ## v1.10.29
 * Add BC R134Beta1 support
 * Ensure that the wheel of fortune item sorter can handle cyclic block graphs
