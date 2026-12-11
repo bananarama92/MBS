@@ -31,13 +31,13 @@ type HashList = readonly [Rxx: string, ...Ryy: (null | string)[]];
 const HOOK_FUNC_HASHES = (() => {
     const hashes: [keyof typeof globalThis, HashList][] = [
         ["CraftingSaveServer", ["025B434F"]],
-        ["CraftingClick", ["CC27AB54"]],
-        ["CraftingRun", ["FA141B68"]],
+        ["CraftingClick", ["A91478F9"]],
+        ["CraftingRun", ["B4D9A97C", "D7501F2D"]],
         ["SpeechTransformProcess", ["666DDA2F"]],
         ["SpeechTransformGagGarble", ["691A05BF"]],
         ["WheelFortuneLoad", ["E57CDC9C"]],
         ["WheelFortuneClick", ["403B5384"]],
-        ["WheelFortuneRun", ["E0667EF8"]],
+        ["WheelFortuneRun", ["E0667EF8", "648A288C"]],
         ["WheelFortuneMouseUp", ["F9D03816"]],
         ["WheelFortuneMouseDown", ["78354D35"]],
         ["WheelFortuneCustomizeLoad", ["CCE1FC39"]],

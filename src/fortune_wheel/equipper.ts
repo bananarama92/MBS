@@ -71,17 +71,15 @@ export function getStripCondition(stripLevel: StripLevel, character: Character):
 export function characterStrip(stripLevel: StripLevel, character: Character): void {
     validateCharacter(character);
     const stripCondition = getStripCondition(stripLevel, character);
-    const appearance = character.Appearance;
-    for (let i = appearance.length - 1; i >= 0; i--) {
-        const asset = appearance[i].Asset;
-        if (
+    const removals = character.Appearance.filter(item => {
+        const asset = item.Asset;
+        return (
             asset.Group.AllowNone
             && asset.Group.Category === "Appearance"
             && stripCondition(asset)
-        ) {
-            appearance.splice(i, 1);
-        }
-    }
+        );
+    });
+    InventoryRemoveItems(character, removals, { refresh: false });
 }
 
 /** Sorting graph node as used in {@link itemsArgSort}. */
@@ -629,8 +627,7 @@ export function fortuneWheelEquip(
         // Create the item
         const newItem = CharacterAppearanceSetItem(
             charTarget, Group, asset, color, SkillGetWithRatio(charTarget, "Bondage"),
-            charSource?.MemberNumber,
-        ) as Item & { Difficulty: number };
+        ) as Item;
 
         // Handle TypeRecord events
         let typeRecord = beforeEquipEvent.typeRecord;

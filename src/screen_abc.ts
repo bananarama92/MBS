@@ -166,6 +166,7 @@ export abstract class MBSScreen {
             MouseUp: CommonNoop,
             MouseMove: CommonNoop,
             MouseWheel: CommonNoop,
+            RightClick: CommonNoop,
             KeyDown: this.keydown?.bind(this) ?? (() => false),
             KeyUp: () => false,
             Paste: CommonNoop,
@@ -191,9 +192,9 @@ export class ScreenProxy extends MBSScreen {
         this.screenFunctions = Object.freeze({ ...screenFunctions });
     }
 
-    run(time: number) { return this.screenFunctions.Run(time); }
+    run(time: number) { return this.screenFunctions.Run?.(time); }
     draw() { return this.screenFunctions.Draw?.(); }
-    click(event: PointerEvent) { return this.screenFunctions.Click(event); }
+    click(event: PointerEvent) { return this.screenFunctions.Click?.(event); }
     load() { return this.screenFunctions.Load?.() ?? Promise.resolve(undefined); }
     unload() { return this.screenFunctions.Unload?.(); }
     resize(load: boolean) { return this.screenFunctions.Resize?.(load); }
