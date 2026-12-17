@@ -634,12 +634,7 @@ export class FWItemSetScreen extends MBSObjectScreen<FWItemSet> {
         }
 
         this.#previewUpdate = true;
-        if (GameVersion === "R134") {
-            // @ts-expect-error
-            this.preview.Appearance = [...this.character.Appearance];
-        } else {
-            InventoryReplaceAppearance(this.preview, this.character.Appearance);
-        }
+        InventoryReplaceAppearance(this.preview, this.character.Appearance);
         this.preview.OnlineSharedSettings = this.character.OnlineSharedSettings;
         if (this.settings.itemList === null) {
             this.#previewUpdate = false;
