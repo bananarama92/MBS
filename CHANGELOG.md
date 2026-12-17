@@ -1,5 +1,10 @@
 # MBS Changelog
 
+## v1.10.31
+* Drop BC R134 support
+* Use `ServerSend()` for clearing reset MBS settings rather than `ServerAccountUpdate.QueueData()`
+* Adapt the MBS shop item logic to R135's duplicate(-ish) item filtering update
+
 ## v1.10.30
 * Add BC R135Beta1 support
 * Add userscript support for the BC public beta URLs
