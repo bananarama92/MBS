@@ -304,13 +304,15 @@ function initMBSSettings(
  * Clear all MBS settings.
  */
 export function clearMBSSettings(): void {
+    const mbsKey = "MBS" as const;
+
     // @ts-expect-error
-    delete Player.ExtensionSettings.MBS;
+    delete Player.ExtensionSettings[mbsKey];
     if (Player.OnlineSharedSettings !== undefined) {
         // @ts-expect-error
         delete Player.OnlineSharedSettings.MBSVersion;
         // @ts-expect-error
-        delete Player.OnlineSharedSettings.MBS;
+        delete Player.OnlineSharedSettings[mbsKey];
         Player.OnlineSharedSettings.WheelFortune = FORTUNE_WHEEL_DEFAULT_BASE;
     }
 
@@ -332,10 +334,8 @@ export function clearMBSSettings(): void {
     });
     deleteDB(Player.MemberNumber);
 
-    ServerAccountUpdate.QueueData({
-        ExtensionSettings: Player.ExtensionSettings,
-        OnlineSharedSettings: Player.OnlineSharedSettings,
-    }, true);
+    ServerAccountUpdate.QueueData({ OnlineSharedSettings: Player.OnlineSharedSettings}, true);
+    ServerSend("AccountUpdate", { [`ExtensionSettings.${mbsKey}` as keyof ServerAccountDataNoDeprecated]: undefined });
 
     logger.log("Settings successfully reset");
     logSettingsSize();
