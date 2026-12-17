@@ -35,13 +35,24 @@ function versionSelectChange(this: HTMLSelectElement) {
 
 function getShopItems() {
     const assets = Object.fromEntries(Object.entries(ASSETS).filter(([k]) => k !== "R98").flatMap(([_, v]) => Object.entries(v)));
+    const visitedAssetNames: Partial<Record<string, Set<AssetName>>> = {};
     return Shop2.ParseAssets(
         Asset.filter(a => {
-            return (
-                a.Group.Name === a.DynamicGroupName
-                && (assets[`${a.Group.Name}${a.Name}`] || ((Shop2Consts.BuyGroups[a.BuyGroup as string]?.Value ?? a.Value) > 0))
-                && !ShopHideGenderedAsset(a)
-            );
+            const value = (a.BuyGroup ? Shop2Consts.BuyGroups[a.BuyGroup]?.Value : null) ?? a.Value;
+            if (ShopHideGenderedAsset(a) || (value <= 0 && !assets[`${a.Group.Name}${a.Name}`]) ) {
+                return false;
+            }
+            if (a.BuyGroup) {
+                const visited = visitedAssetNames[a.BuyGroup] ??= new Set;
+                if (visited.has(a.Name)) {
+                    // Within a given buy group an asset name may only appear once in the shop,
+                    // with the assumption that those that share a name are equivalent-ish variants of the same item
+                    return false;
+                } else {
+                    visited.add(a.Name);
+                }
+            }
+            return true;
         }).sort((a1, a2) => {
             return (
                 a1.Group.Category.localeCompare(a2.Group.Category)
